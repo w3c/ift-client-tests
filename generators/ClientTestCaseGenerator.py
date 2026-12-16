@@ -68,6 +68,15 @@ if not os.path.exists(clientDirectory):
     os.makedirs(clientDirectory)
 if not os.path.exists(clientTestDirectory):
     os.makedirs(clientTestDirectory)
+# Start from an empty directory: some tests modify copied patch files in place
+# and must not pick up files left by a previous run. The directory itself is
+# kept so that a local web server running in it keeps working.
+for name in os.listdir(clientTestDirectory):
+    path = os.path.join(clientTestDirectory, name)
+    if os.path.isdir(path):
+        shutil.rmtree(path)
+    else:
+        os.remove(path)
 if not os.path.exists(clientTestResourcesDirectory):
     os.makedirs(clientTestResourcesDirectory)
 

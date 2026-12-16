@@ -239,7 +239,7 @@ writeTest(
                 "A conforming client must reject the font (Interpreting a Patch Map, step 1).",
     shouldShowIFT=False,
     credits=[dict(title="Takeru Suzuki", role="author", link="https://github.com/terkel")],
-    specLink= "#%s" % identifierString,
+    specLink= "#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithDefaultPatchFormat,
     funcArgs=(4, identifierString)
@@ -308,7 +308,7 @@ writeTest(
     description="The IFT table design space segment end value is set to an invalid negative number.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink= "#%s" % identifierString,
+    specLink= "#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithInvalidDesignSpaceSegmentEndValue,
     funcArgs=(identifierString,)
@@ -329,7 +329,7 @@ writeTest(
     description="All incremental fonts must contain the 'IFT ' table.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink= "#%s" % identifierString,
+    specLink="#extend-font-subset",
     fontFormats=fontFormats,
     func=removeTable,
     funcArgs=(identifierString,"IFT ",)
@@ -367,7 +367,7 @@ writeTest(
     description="The table keyed patch format field is set to an invalid value (not 'iftk'). The client must reject the patch.",
     shouldShowIFT=False,
     credits=[dict(title="Dileep Maurya", role="author", link="https://github.com/dmaurya-edge")],
-    specLink= "#%s" % identifierString,
+    specLink= "#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithInvalidTableKeyedPatchFormat,
     funcArgs=(identifierString,)
@@ -405,7 +405,7 @@ writeTest(
     description="The glyph keyed patch format field is set to an invalid value (not 'ifgk'). The client must reject the patch.",
     shouldShowIFT=False,
     credits=[dict(title="Takeru Suzuki", role="author", link="https://github.com/terkel")],
-    specLink= "#%s" % identifierString,
+    specLink= "#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithInvalidGlyphKeyedPatchFormat,
     funcArgs=(identifierString,)
@@ -458,7 +458,7 @@ writeTest(
     description="The patches offsets array in the table keyed patch is not sorted in ascending order.",
     shouldShowIFT=False,
     credits=[dict(title="Takeru Suzuki", role="author", link="https://github.com/terkel")],
-    specLink= "#%s" % identifierString,
+    specLink= "#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnsortedTableKeyedPatchOffsets,
     funcArgs=(identifierString,)
@@ -523,7 +523,7 @@ writeTest(
     description="The glyph keyed patch tables array contains duplicate values. The client must reject the patch.",
     shouldShowIFT=False,
     credits=[dict(title="Dileep Maurya", role="author", link="https://github.com/dmaurya-edge")],
-    specLink= "#%s" % identifierString,
+    specLink= "#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithDuplicateGlyphKeyedTables,
     funcArgs=(identifierString,)
@@ -572,7 +572,7 @@ writeTest(
                 "so the IFT font cannot be loaded.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnstrippedId32PatchNames,
     funcArgs=(identifierString,)
@@ -704,7 +704,7 @@ writeTest(
                 "'AQ==.ift_tk', allowing the IFT font to load successfully.",
     shouldShowIFT=True,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithId64OpcodeRenamedPatches,
     funcArgs=(identifierString,)
@@ -783,7 +783,7 @@ writeTest(
                 "offsets are no longer in ascending order. The client must reject the patch.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnsortedGlyphDataOffsets,
     funcArgs=(identifierString,)
@@ -858,7 +858,7 @@ writeTest(
                 "reject the patch.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnsortedGlyphIds,
     funcArgs=(identifierString,)
@@ -1087,7 +1087,7 @@ writeTest(
                 "correctly.",
     shouldShowIFT=True,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnsupportedTableInGlyphPatch,
     funcArgs=(identifierString,)
@@ -1141,7 +1141,7 @@ writeTest(
                 "so the IFT font cannot be loaded.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnstrippedId64PatchNames,
     funcArgs=(identifierString,)
@@ -1254,7 +1254,7 @@ writeTest(
                 "to the parent's font).",
     shouldShowIFT=True,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTForDocumentIsolationTest,
     funcArgs=(identifierString,),
@@ -1680,7 +1680,7 @@ writeTest(
                 "even though the PASS/FAIL patch itself was valid.",
     shouldShowIFT=False,
     credits=[dict(title="Scott Treude", role="author", link="http://treude.com")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithDecoyPatchNonLoadError,
     funcArgs=(identifierString,),
@@ -2423,7 +2423,7 @@ writeTest(
                 "(font rejected) or as empty/garbage glyphs, never as PASS.",
     shouldShowIFT=True,
     credits=[dict(title="Takeru Suzuki", role="author", link="https://github.com/terkel")],
-    specLink="#%s" % identifierString,
+    specLink="#%s" % testTag,
     fontFormats=fontFormats,
     func=makeIFTWithUnpatchedGlyphAfterPatchedGlyphs,
     funcArgs=(identifierString,)
